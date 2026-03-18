@@ -1,0 +1,228 @@
+.menu-teaser {
+  background: $black;
+  padding: 1.5rem 1.5rem;
+
+  &__container {
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+  }
+
+  &__head {
+    display: flex;
+    flex-direction: column;
+    gap: .75rem;
+    text-align: center;
+    align-items: center;
+  }
+
+  &__intro {
+    margin: 0;
+    max-width: 48ch;
+    color: rgba($white, .82);
+    line-height: 1.6;
+  }
+
+  &__grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+}
+
+/* CARDS */
+.menu-card {
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba($white, .12);
+  background: rgba($white, .02);
+
+  box-shadow:
+    0 14px 0 rgba($black, .55),
+    0 22px 40px rgba($black, .35);
+
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+
+  &:hover,
+  &:focus-within {
+    transform: translateY(-3px);
+    border-color: rgba($yellow, .28);
+    box-shadow:
+      0 16px 0 rgba($black, .60),
+      0 26px 52px rgba($black, .42);
+  }
+}
+
+.menu-card__media {
+  position: relative;
+
+  /* PLUS HAUT = photo plus lisible */
+  height: 220px;
+  overflow: hidden;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    /* overlay plus light => photo plus visible */
+    background:
+      radial-gradient(520px 240px at 20% 25%, rgba($yellow, .12), transparent 58%),
+      linear-gradient(180deg, rgba($black, .06), rgba($black, .55));
+    pointer-events: none;
+  }
+}
+
+.menu-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+
+  /* important: pas de zoom permanent */
+  transform: none;
+
+  /* un rendu un peu plus clean sans trop assombrir */
+  filter: contrast(1.05) saturate(1.05);
+
+  display: block;
+  transition: transform .35s ease;
+}
+
+/* zoom uniquement au hover */
+.menu-card:hover .menu-card__img,
+.menu-card:focus-within .menu-card__img {
+  transform: scale(1.06);
+}
+
+/* si tu veux mieux cadrer certaines images */
+.menu-card--plats .menu-card__img { object-position: center 55%; }
+.menu-card--boissons .menu-card__img { object-position: center 50%; }
+
+.menu-card__bar {
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  bottom: 14px;
+  width: 8px;
+  border-radius: 999px;
+  background: $yellow;
+  box-shadow:
+    0 0 0 2px rgba($black, .35),
+    0 0 0 8px rgba($yellow, .10);
+  z-index: 2;
+}
+
+.menu-card__body {
+  padding: 1.25rem 1.1rem 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: .65rem;
+}
+
+.menu-card__tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+
+  padding: .4rem .7rem;
+  border-radius: 999px;
+
+  background: rgba($yellow, .12);
+  border: 1px solid rgba($yellow, .35);
+
+  color: $yellow;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  font-size: .72rem;
+
+  box-shadow: 0 8px 0 rgba($black, .45);
+}
+
+.menu-card__title {
+  margin: 0;
+  color: $white;
+  font-size: 1.3rem;
+  font-weight: 900;
+
+  /* 3px c'est énorme, on adoucit */
+  letter-spacing: .02em;
+}
+
+.menu-card__text {
+  margin: 0;
+  color: rgba($white, .82);
+  line-height: 1.6;
+  font-size: .98rem;
+}
+
+/* DIVIDER */
+.section-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+
+  margin: 2.2rem auto;
+  max-width: 720px;
+  padding: 0 1rem;
+}
+
+.section-divider__logo {
+  width: 125px; /* cohérent mobile */
+  height: auto;
+  display: block;
+  flex: 0 0 auto;
+  filter: drop-shadow(0 0 10px rgba($yellow, .12));
+}
+
+.section-divider__line {
+  height: 2px;
+  flex: 1;
+  border-radius: 999px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba($white, .12),
+    rgba($yellow, .28),
+    rgba($white, .12),
+    transparent
+  );
+}
+
+/* DESKTOP */
+@media (min-width: 980px) {
+  .menu-teaser {
+    padding: 4.5rem 2rem;
+
+    &__container {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    &__grid {
+      flex-direction: row;
+      gap: 1.5rem;
+    }
+  }
+
+  .menu-card { flex: 1; }
+
+  .menu-card__media { height: 300px; } /* encore + lisible desktop */
+
+  .menu-card__body {
+    padding: 1.6rem 1.5rem 1.8rem;
+  }
+
+  .section-divider {
+    margin: 2.8rem auto;
+    max-width: 860px;
+    gap: 1.2rem;
+  }
+
+  .section-divider__logo {
+    width: 30%;
+  }
+}

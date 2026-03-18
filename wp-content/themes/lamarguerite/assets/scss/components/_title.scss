@@ -1,0 +1,57 @@
+.section-title {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+
+  padding: .65rem 1.2rem;
+  border-radius: 14px;
+
+  background: $yellow;
+  color: $black;
+
+  font-weight: 900;
+  font-size: 1.05rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+
+  transform: rotate(-2deg);
+
+  box-shadow:
+    0 10px 0 rgba($black, .55),
+    0 16px 30px rgba($black, .35);
+
+  border: 2px solid rgba($black, .65);
+
+  margin: 0 0 1.5rem;
+}
+
+.section-title__icon {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  display: block;
+}
+
+/* Variante plus petite et centrée (Notre carte) */
+.section-title--center {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+//.section-title--small {
+//  font-size: .9rem;
+//  padding: .55rem 1rem;
+//}
+
+/* Responsive tout en bas */
+@media (min-width: 980px) {
+  .section-title {
+    font-size: 1.15rem;
+  }
+
+  .section-title__icon {
+    width: 24px;
+    height: 24px;
+  }
+}
+

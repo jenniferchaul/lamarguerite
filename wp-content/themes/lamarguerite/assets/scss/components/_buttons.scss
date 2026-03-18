@@ -1,0 +1,47 @@
+.btn-punch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+
+  padding: .85rem 1.15rem;
+  border-radius: 14px;
+
+  background: $yellow;
+  color: $black;
+  text-decoration: none;
+
+  border: 2px solid rgba($black, .92);
+
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .10em;
+  font-size: .85rem;
+  line-height: 1;
+
+  box-shadow: none;
+  transform: translateY(0);
+
+  transition: transform .08s ease, box-shadow .08s ease;
+}
+
+.btn-punch__arrow {
+  font-size: 1.1rem;
+  line-height: 1;
+  transform: translateY(-1px);
+}
+
+.btn-punch:hover {
+  /* volontairement “plat” */
+  color: $black;
+}
+
+.btn-punch:active {
+  transform: translateY(2px);
+  box-shadow: 0 10px 0 rgba($black, .9);
+}
+
+.btn-punch:focus-visible {
+  outline: 3px solid rgba($yellow, .9);
+  outline-offset: 3px;
+}

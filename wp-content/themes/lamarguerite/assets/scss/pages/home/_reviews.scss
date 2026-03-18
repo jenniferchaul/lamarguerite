@@ -1,0 +1,249 @@
+.reviews {
+  background: $black;
+  padding: 1.5rem 1.5rem 3rem;
+
+  &__container {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  &__head {
+    display: grid;
+    justify-items: center;
+    gap: .9rem;
+    text-align: center;
+  }
+
+  /* Badge style "Ils se régalent" */
+  &__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem;
+
+    padding: .45rem .85rem;
+    border-radius: 999px;
+
+    background: rgba($yellow, .14);
+    border: 1px solid rgba($yellow, .35);
+
+    color: $yellow;
+    font-weight: 900;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    font-size: .72rem;
+  }
+
+  &__badge-icon {
+    font-size: 1rem;
+    line-height: 1;
+  }
+
+  &__headline {
+    margin: 0;
+    color: $yellow;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    line-height: 1.05;
+    font-size: 22px;
+  }
+
+  /* Bloc note Google */
+  &__rating {
+    display: grid;
+    gap: .45rem;
+    justify-items: center;
+
+    padding: .85rem 1rem;
+    border-radius: 18px;
+
+    background: rgba($white, .02);
+    border: 1px solid rgba($white, .10);
+  }
+
+  &__rating-brand {
+    font-weight: 800;
+    letter-spacing: .02em;
+    color: $white;
+    opacity: .9;
+  }
+
+  &__rating-row {
+    display: inline-flex;
+    align-items: center;
+    gap: .65rem;
+  }
+
+  &__rating-score {
+    color: $white;
+    font-weight: 900;
+    font-size: 1.15rem;
+  }
+
+  &__stars {
+    color: $yellow;
+    letter-spacing: .12em;
+    font-size: 1.05rem;
+  }
+
+  &__rating-link {
+    color: rgba($white, .78);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    font-weight: 600;
+
+    &:hover {
+      color: $yellow;
+    }
+  }
+
+  /* Slider */
+  &__slider {
+    display: grid;
+    gap: .85rem;
+  }
+
+  &__track {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 100%;
+    gap: 1rem;
+
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: .25rem;
+
+    scrollbar-width: none;
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  &__dots {
+    display: flex;
+    justify-content: center;
+    gap: .55rem;
+  }
+
+  &__dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+
+    background: rgba($white, .18);
+    border: 1px solid rgba($white, .12);
+
+    &.is-active {
+      background: $yellow;
+      border-color: rgba($yellow, .6);
+    }
+  }
+}
+
+/* Card avis */
+.review-card {
+  scroll-snap-align: start;
+
+  background: rgba($white, .02);
+  border: 1px solid rgba($white, .10);
+  border-radius: 18px;
+
+  padding: 1rem;
+  display: grid;
+  gap: .75rem;
+
+  &__top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: .75rem;
+  }
+
+  &__who {
+    display: inline-flex;
+    align-items: center;
+    gap: .75rem;
+    min-width: 0;
+  }
+
+  &__avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    object-fit: cover;
+    border: 1px solid rgba($white, .14);
+  }
+
+  &__meta {
+    min-width: 0;
+  }
+
+  &__name {
+    margin: 0;
+    color: $white;
+    font-weight: 800;
+    line-height: 1.1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &__date {
+    margin: .15rem 0 0;
+    color: rgba($white, .65);
+    font-size: .9rem;
+  }
+
+  /* Petit "G" Google à droite */
+  &__g {
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+
+    display: grid;
+    place-items: center;
+
+    background: rgba($yellow, .12);
+    border: 1px solid rgba($yellow, .35);
+    color: $yellow;
+    font-weight: 900;
+    font-size: .95rem;
+    flex: 0 0 auto;
+  }
+
+  &__stars {
+    color: $yellow;
+    letter-spacing: .12em;
+    font-size: 1rem;
+  }
+
+  &__text {
+    margin: 0;
+    color: rgba($white, .82);
+    line-height: 1.7;
+    font-size: 1rem;
+  }
+}
+
+/* Responsive tout en bas */
+@media (min-width: 980px) {
+  .reviews {
+    padding: 1rem 2rem 4.5rem;
+
+    &__container {
+      max-width: 1100px;
+      margin: 0 auto;
+      gap: 2rem;
+    }
+
+    &__track {
+      grid-auto-columns: minmax(0, 420px);
+      justify-content: center;
+    }
+  }
+
+  .review-card {
+    padding: 1.2rem 1.25rem;
+  }
+}

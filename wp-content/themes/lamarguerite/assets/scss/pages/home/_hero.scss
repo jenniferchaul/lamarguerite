@@ -1,0 +1,214 @@
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: $black;
+  color: $white;
+}
+
+/* CONTAINER */
+
+.hero__container {
+  position: relative;
+  min-height: min(80vh, 760px);
+
+  display: grid;
+  align-items: center;
+
+  padding: 3.5rem 1rem 4rem;
+}
+
+/* IMAGE HERO */
+
+.hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+
+  .hero__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+
+    filter: saturate(1.05) contrast(1.05);
+    transform: scale(1.02);
+  }
+}
+
+/* OVERLAY HERO */
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+
+  background:
+    radial-gradient(900px 480px at 30% 30%, rgba($yellow,.10), transparent 60%),
+    linear-gradient(90deg, rgba($black,.88) 0%, rgba($black,.70) 40%, rgba($black,.20) 78%, rgba($black,0) 100%),
+    linear-gradient(180deg, rgba($black,.58) 0%, rgba($black,.78) 65%, rgba($black,.92) 100%);
+}
+
+/* CONTENU HERO */
+
+.hero__content {
+  position: relative;
+  z-index: 2;
+
+  max-width: 560px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* KICKER */
+
+.hero__kicker {
+  margin: 0 0 1rem;
+  font-size: 1rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: rgba($white,.85);
+}
+
+/* TITRE PRINCIPAL */
+
+.hero__brand {
+  margin: 0 0 0.5rem;
+  font-family: $font-title;
+  font-weight: 900;
+  letter-spacing: 4px;
+  line-height: .95;
+  font-size: 45px;
+  text-shadow: 0 14px 40px rgba($black,.55);
+}
+
+/* TITRE SECONDAIRE */
+
+.hero__title {
+  margin: 0 0 0.5rem;
+letter-spacing: 2px;
+  font-family: $font-title;
+  font-weight: 800;
+
+  line-height: 1.2;
+
+  font-size: 25px;
+}
+
+.hero__title-accent {
+  color: $yellow;
+}
+
+/* TEXTE */
+
+.hero__text {
+  margin: 0 0 0.9rem;
+
+  max-width: 46ch;
+
+  font-size: 1rem;
+  line-height: 1.65;
+
+  color: rgba($white,.88);
+}
+
+/* CTA */
+
+.hero__cta {
+  display: flex;
+  gap: .9rem;
+  flex-wrap: wrap;
+
+  margin-top: .4rem;
+}
+
+/* BOUTONS */
+
+.btn {
+  height: 46px;
+  padding: 0 1.25rem;
+
+  border-radius: 999px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  text-decoration: none;
+
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+
+  font-size: .85rem;
+
+  transition: transform .15s ease,
+  background .2s ease,
+  border-color .2s ease,
+  color .2s ease;
+
+  &:hover {
+    transform: translateY(-1px);
+  }
+}
+
+.btn--primary {
+  background: $yellow;
+  color: $black;
+  border: 1px solid $yellow;
+
+  &:hover {
+    background: darken($yellow,6%);
+    border-color: darken($yellow,6%);
+  }
+}
+
+.btn--ghost {
+  background: transparent;
+  color: $white;
+  border: 1px solid rgba($white,.28);
+
+  &:hover {
+    border-color: rgba($yellow,.70);
+    color: $yellow;
+  }
+}
+
+/* DESKTOP */
+
+@media (min-width: 980px) {
+
+  .hero__container {
+    min-height: calc(100vh - 140px);
+
+    grid-template-columns: 1.05fr .95fr;
+    gap: 2rem;
+
+    padding: 5rem 1.5rem 4.5rem;
+  }
+
+  .hero__media {
+    position: relative;
+    inset: auto;
+
+    height: 520px;
+
+    border-radius: 18px;
+    overflow: hidden;
+
+    z-index: 2;
+
+    .hero__img {
+      transform: none;
+    }
+  }
+
+  .hero::before {
+    background:
+      radial-gradient(900px 520px at 25% 30%, rgba($yellow,.10), transparent 60%),
+      linear-gradient(90deg, rgba($black,.92) 0%, rgba($black,.72) 46%, rgba($black,.18) 80%, rgba($black,0) 100%),
+      linear-gradient(180deg, rgba($black,.55) 0%, rgba($black,.82) 80%, rgba($black,.95) 100%);
+  }
+}

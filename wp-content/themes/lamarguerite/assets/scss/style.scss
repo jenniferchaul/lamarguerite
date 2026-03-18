@@ -1,0 +1,26 @@
+@import "reset";
+@import "colors";
+@import "fonts";
+@import "layout/header";
+@import "pages/home/hero";
+@import "pages/home/values";
+@import "pages/home/about";
+@import "pages/home/carte";
+@import "pages/home/reviews";
+@import "pages/home/bandeau";
+@import "pages/home/news";
+@import "pages/home/gallery";
+@import "pages/home/contact";
+@import "layout/footer";
+@import "components/title";
+@import "components/buttons";
+
+body {
+  font-family: $font-body;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4 {
+  font-family: $font-title;
+}

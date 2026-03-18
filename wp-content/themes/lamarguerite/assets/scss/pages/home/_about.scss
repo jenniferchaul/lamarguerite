@@ -1,0 +1,101 @@
+.about {
+  background: $black;
+  padding: 1.5rem 1.5rem;
+
+  &__container {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  /* IMAGE */
+  &__media {
+    position: relative;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid rgba($white, .08);
+  }
+
+  &__img {
+    display: block;
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    filter: contrast(1.02) saturate(1.02);
+  }
+
+  /* Traits jaunes */
+  &__bar {
+    position: absolute;
+    top: 12%;
+    width: 10px;
+    height: 76%;
+    background: $yellow;
+    border-radius: 999px;
+    opacity: .95;
+  }
+
+  &__bar--left {
+    left: 14px;
+  }
+
+  &__bar--right {
+    right: 14px;
+  }
+
+  /* CONTENU */
+  &__content {
+    max-width: 620px;
+  }
+
+  &__lead {
+    color: rgba($white, .9);
+    font-size: 1.05rem;
+    line-height: 1.7;
+    margin: 0 0 1rem;
+  }
+
+  &__text {
+    color: rgba($white, .9);
+    line-height: 1.75;
+    margin: 0 0 1.5rem;
+  }
+
+  &__cta {
+    display: flex;
+    gap: .75rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+}
+
+/* Responsive tout en bas */
+@media (min-width: 980px) {
+
+  .about {
+    padding: 4.5rem 2rem;
+
+    &__container {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 3rem;
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    &__media {
+      flex: 1;
+      max-width: 560px;
+    }
+
+    &__img {
+      height: 360px;
+    }
+
+    &__content {
+      flex: 1;
+    }
+  }
+
+}

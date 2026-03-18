@@ -1,0 +1,154 @@
+.values {
+  background: $black;
+  padding: 3rem 1.5rem;
+
+  &__container {
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+
+  &__headline {
+    color: $white;
+    font-size: clamp(1.4rem, 3.8vw, 2.1rem);
+    font-weight: 900;
+    letter-spacing: .4px;
+    line-height: 1.15;
+    margin: 0 0 1.6rem;
+  }
+
+  &__grid {
+    display: grid;
+    gap: 1.2rem;
+  }
+
+  &__card {
+    position: relative;
+    border-radius: 18px;
+    padding: 2rem 1.6rem;
+
+    background: rgba($white, .03);
+    border: 1px solid rgba($white, .08);
+
+    overflow: hidden;
+    transform: translateZ(0);
+    transition: transform .22s ease, border-color .22s ease, background .22s ease, box-shadow .22s ease;
+
+    /* glow moderne (pas le "coin soleil") */
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(420px 220px at 85% 25%, rgba($yellow, .14), transparent 60%),
+        radial-gradient(360px 200px at 15% 85%, rgba($yellow, .08), transparent 60%);
+      opacity: .9;
+    }
+
+    /* grain ultra léger (effet "frais", pas visible à mort) */
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: .06;
+      mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+      background-size: 140px 140px;
+    }
+
+    &:hover {
+      background: rgba($yellow, .06);
+      border-color: rgba($yellow, .35);
+      box-shadow: 0 18px 40px rgba($black, .5);
+
+      transform: translateY(-6px) rotate(0deg);
+    }
+  }
+
+  /* petit “tilt” alterné très léger */
+  &__card:nth-child(1) { transform: rotate(-.7deg); }
+  &__card:nth-child(2) { transform: rotate(.7deg); }
+  &__card:nth-child(3) { transform: rotate(-.4deg); }
+
+  /* animation douce en idle (ça vit, mais discret) */
+  &__card {
+    animation: valuesFloat 5.8s ease-in-out infinite;
+  }
+  &__card:nth-child(2) { animation-delay: .6s; }
+  &__card:nth-child(3) { animation-delay: 1.2s; }
+
+  @keyframes valuesFloat {
+    0%, 100% { transform: translateY(0) rotate(var(--tilt, 0deg)); }
+    50% { transform: translateY(-4px) rotate(var(--tilt, 0deg)); }
+  }
+
+  /* on fixe le tilt via variable pour que l’anim le respecte */
+  &__card:nth-child(1) { --tilt: -0.7deg; }
+  &__card:nth-child(2) { --tilt: 0.7deg; }
+  &__card:nth-child(3) { --tilt: -0.4deg; }
+
+  /* quand hover : on stop l'animation (sinon ça fight) */
+  &__card:hover {
+    animation-play-state: paused;
+  }
+
+  &__icon {
+    position: relative;
+    z-index: 1;
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+
+    display: grid;
+    place-items: center;
+
+    background: rgba($yellow, .12);
+    border: 1px solid rgba($yellow, .28);
+
+    margin-bottom: 1rem;
+
+    i {
+      font-size: 18px;
+      color: $yellow;
+    }
+  }
+
+  &__card-title {
+    position: relative;
+    z-index: 1;
+
+    color: $yellow;
+    font-size: 1.05rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin: 0 0 .6rem;
+  }
+
+  &__card-text {
+    position: relative;
+    z-index: 1;
+
+    color: rgba($white, .86);
+    font-size: .98rem;
+    line-height: 1.65;
+    margin: 0;
+  }
+}
+
+/* RESPONSIVE tout en bas */
+@media (min-width: 980px) {
+  .values {
+    padding: 4.5rem 2rem;
+
+    &__grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.4rem;
+    }
+
+    &__card {
+      padding: 2.2rem 1.8rem;
+    }
+  }
+}
